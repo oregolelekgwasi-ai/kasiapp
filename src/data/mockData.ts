@@ -1,0 +1,181 @@
+import { Team, Tournament, Match, PlayerStats, Venue, Notification } from '../types';
+
+export const mockTeams: Team[] = [
+  {
+    id: 'team_1',
+    name: 'Kasi Warriors FC',
+    players: ['player_1', 'player_2', 'player_3', 'player_4', 'player_5'],
+    coachId: 'coach_1',
+    wins: 8,
+    losses: 2,
+    draws: 3,
+    goalsFor: 24,
+    goalsAgainst: 12,
+  },
+  {
+    id: 'team_2',
+    name: 'Street Lions',
+    players: ['player_6', 'player_7', 'player_8', 'player_9', 'player_10'],
+    coachId: 'coach_2',
+    wins: 6,
+    losses: 3,
+    draws: 4,
+    goalsFor: 19,
+    goalsAgainst: 15,
+  },
+  {
+    id: 'team_3',
+    name: 'Township United',
+    players: ['player_11', 'player_12', 'player_13', 'player_14', 'player_15'],
+    coachId: 'coach_3',
+    wins: 5,
+    losses: 4,
+    draws: 4,
+    goalsFor: 17,
+    goalsAgainst: 18,
+  },
+  {
+    id: 'team_4',
+    name: 'Community Stars',
+    players: ['player_16', 'player_17', 'player_18', 'player_19', 'player_20'],
+    coachId: 'coach_4',
+    wins: 7,
+    losses: 2,
+    draws: 4,
+    goalsFor: 22,
+    goalsAgainst: 11,
+  },
+];
+
+export const mockTournaments: Tournament[] = [
+  {
+    id: 'tournament_1',
+    name: 'Kasi Championship 2025',
+    description: 'Annual community championship tournament',
+    startDate: '2025-02-15',
+    endDate: '2025-03-15',
+    entryFee: 500,
+    maxTeams: 16,
+    registeredTeams: ['team_1', 'team_2', 'team_3', 'team_4'],
+    status: 'active',
+    createdBy: 'organizer_1',
+  },
+  {
+    id: 'tournament_2',
+    name: 'Spring Cup',
+    description: 'Seasonal tournament for emerging teams',
+    startDate: '2025-03-20',
+    endDate: '2025-04-20',
+    entryFee: 300,
+    maxTeams: 12,
+    registeredTeams: ['team_2', 'team_3'],
+    status: 'upcoming',
+    createdBy: 'organizer_2',
+  },
+];
+
+export const mockMatches: Match[] = [
+  {
+    id: 'match_1',
+    tournamentId: 'tournament_1',
+    homeTeamId: 'team_1',
+    awayTeamId: 'team_2',
+    date: '2025-01-25',
+    time: '15:00',
+    venue: 'Community Park',
+    refereeId: 'referee_1',
+    status: 'live',
+    homeScore: 2,
+    awayScore: 1,
+    events: [
+      {
+        id: 'event_1',
+        type: 'goal',
+        playerId: 'player_1',
+        teamId: 'team_1',
+        minute: 15,
+        description: 'Great strike from outside the box',
+      },
+      {
+        id: 'event_2',
+        type: 'goal',
+        playerId: 'player_6',
+        teamId: 'team_2',
+        minute: 32,
+        description: 'Header from corner kick',
+      },
+    ],
+    paymentStatus: 'confirmed',
+  },
+  {
+    id: 'match_2',
+    tournamentId: 'tournament_1',
+    homeTeamId: 'team_3',
+    awayTeamId: 'team_4',
+    date: '2025-01-26',
+    time: '14:00',
+    venue: 'Sports Complex',
+    status: 'scheduled',
+    homeScore: 0,
+    awayScore: 0,
+    events: [],
+    paymentStatus: 'pending',
+  },
+];
+
+export const mockPlayerStats: PlayerStats[] = [
+  { playerId: 'player_1', goals: 12, assists: 5, matchesPlayed: 15, yellowCards: 2, redCards: 0 },
+  { playerId: 'player_6', goals: 8, assists: 7, matchesPlayed: 13, yellowCards: 1, redCards: 0 },
+  { playerId: 'player_11', goals: 6, assists: 3, matchesPlayed: 12, yellowCards: 3, redCards: 1 },
+];
+
+export const mockVenues: Venue[] = [
+  {
+    id: 'venue_1',
+    name: 'Community Park',
+    address: '123 Township Road, Kasi',
+    capacity: 500,
+    images: ['https://images.pexels.com/photos/274422/pexels-photo-274422.jpeg'],
+    approved: true,
+    equipment: { nets: true, balls: true, posts: true },
+  },
+  {
+    id: 'venue_2',
+    name: 'Sports Complex',
+    address: '456 Main Street, Township',
+    capacity: 800,
+    images: ['https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg'],
+    approved: true,
+    equipment: { nets: true, balls: true, posts: true },
+  },
+];
+
+export const mockNotifications: Notification[] = [
+  {
+    id: 'notif_1',
+    type: 'match_reminder',
+    title: 'Match Starting Soon',
+    message: 'Your match against Street Lions starts in 1.5 hours at Community Park',
+    timestamp: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    read: false,
+    userId: 'user_1',
+  },
+  {
+    id: 'notif_2',
+    type: 'payment_due',
+    title: 'Tournament Fee Due',
+    message: 'Entry fee of R500 is due for Kasi Championship 2025',
+    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    read: false,
+    userId: 'user_1',
+  },
+  {
+    id: 'notif_3',
+    type: 'weather_alert',
+    title: 'Weather Update',
+    message: 'Light rain expected during match time. Field conditions may be affected.',
+    timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+    read: true,
+    userId: 'user_1',
+  },
+];
